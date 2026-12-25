@@ -1,0 +1,24 @@
+[package]
+name = "leanvm-slh-dsa-shake"
+version = "0.1.0"
+edition = "2024"
+description = "Batch verification of FIPS 205 SLH-DSA-SHAKE-128s signatures in leanVM"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# One commit for all of them. Later versions of leanVM have no `zkdsl_compiler`.
+[dependencies]
+dispatch = { git = "https://github.com/leanEthereum/leanVM", rev = "9c35d8392099d4938c52b251a8bbc575d64e11db", features = ["cpu_tiers"] }
+isa = { git = "https://github.com/leanEthereum/leanVM", rev = "9c35d8392099d4938c52b251a8bbc575d64e11db" }
+keccak256 = { git = "https://github.com/leanEthereum/leanVM", rev = "9c35d8392099d4938c52b251a8bbc575d64e11db" }
+verifier = { git = "https://github.com/leanEthereum/leanVM", rev = "9c35d8392099d4938c52b251a8bbc575d64e11db" }
+zkdsl_compiler = { git = "https://github.com/leanEthereum/leanVM", rev = "9c35d8392099d4938c52b251a8bbc575d64e11db" }
+
+[dev-dependencies]
+allocator = { git = "https://github.com/leanEthereum/leanVM", rev = "9c35d8392099d4938c52b251a8bbc575d64e11db" }
+lean_vm_core = { git = "https://github.com/leanEthereum/leanVM", rev = "9c35d8392099d4938c52b251a8bbc575d64e11db" }
+slh-dsa = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
